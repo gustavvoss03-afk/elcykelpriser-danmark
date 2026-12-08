@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Hvis du bruger datasættet, så angiv kilden: Find Elcykel (findelcykel.dk/prisindeks/)."
+title: "Danish e-bike prices, daily (Find Elcykel open price data)"
+type: dataset
+authors:
+  - name: "Find Elcykel"
+    website: "https://findelcykel.dk/"
+date-released: 2026-12-08
+version: "2026.12.08"
+license: CC-BY-4.0
+url: "https://findelcykel.dk/prisindeks/"
+abstract: "Daily list prices for electric bikes and electric cargo bikes at Danish bike shops, from 3 November 2026. Selection of the shops Find Elcykel follows, not the whole market."
+keywords:
+  - e-bikes
+  - electric bicycles
+  - cargo bikes
+  - prices
+  - Denmark
+  - price index

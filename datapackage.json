@@ -1,0 +1,61 @@
+{
+  "name": "danish-ebike-prices-daily",
+  "title": "Danish e-bike prices, daily (Find Elcykel open price data)",
+  "description": "Daily list prices for electric bikes and electric cargo bikes at Danish bike shops, from 3 November 2026. Selection of the shops Find Elcykel follows, not the whole market; list prices, not transaction prices.",
+  "version": "2026.12.08",
+  "homepage": "https://findelcykel.dk/prisindeks/",
+  "licenses": [{ "name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0" }],
+  "contributors": [{ "title": "Find Elcykel", "path": "https://findelcykel.dk/", "role": "author" }],
+  "keywords": ["e-bikes", "electric bicycles", "cargo bikes", "prices", "Denmark", "price index"],
+  "temporal": "2026-11-03/2026-12-08",
+  "resources": [
+    {
+      "name": "elcykelpriser-danmark-daglig",
+      "path": "elcykelpriser-danmark-daglig.csv",
+      "format": "csv", "mediatype": "text/csv", "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "dato", "type": "date", "description": "Date (YYYY-MM-DD)" },
+          { "name": "model", "type": "string", "description": "Model name as listed by the shop" },
+          { "name": "maerke", "type": "string", "description": "Brand" },
+          { "name": "type", "type": "string", "description": "Bike type", "constraints": { "enum": ["city", "trekking", "mtb", "sport", "ladcykel"] } },
+          { "name": "butik", "type": "string", "description": "Shop" },
+          { "name": "pris_kr", "type": "integer", "description": "List price in DKK" }
+        ],
+        "primaryKey": ["dato", "model", "butik"]
+      }
+    },
+    {
+      "name": "prisindeks-daglig",
+      "path": "prisindeks-daglig.csv",
+      "format": "csv", "mediatype": "text/csv", "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "dato", "type": "date" },
+          { "name": "median_elcykler_kr", "type": "integer", "description": "Median DKK, e-bikes excl. cargo bikes" },
+          { "name": "antal_elcykler", "type": "integer" },
+          { "name": "median_ladcykler_kr", "type": "integer", "description": "Median DKK, e-cargo bikes" },
+          { "name": "antal_ladcykler", "type": "integer" }
+        ],
+        "primaryKey": "dato"
+      }
+    },
+    {
+      "name": "modeller",
+      "path": "modeller.csv",
+      "format": "csv", "mediatype": "text/csv", "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "model", "type": "string" },
+          { "name": "maerke", "type": "string" },
+          { "name": "type", "type": "string" },
+          { "name": "butik", "type": "string" },
+          { "name": "motor", "type": "string", "description": "center, nav (hub) or empty if not stated", "constraints": { "enum": ["center", "nav", ""] } },
+          { "name": "batteri_wh", "type": "integer", "description": "Battery capacity in Wh, empty if not stated" },
+          { "name": "foerste_maaling", "type": "date" }
+        ],
+        "primaryKey": ["model", "butik"]
+      }
+    }
+  ]
+}
